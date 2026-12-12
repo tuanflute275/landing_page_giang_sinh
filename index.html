@@ -84,7 +84,12 @@
             pointer-events: none;
             background: radial-gradient(ellipse at center, rgba(0,0,0,0.3), rgba(0,0,0,0.6));
         }
-        .card-wrapper.done { display: none; }
+        .card-wrapper.done {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.6s ease;
+        }
+        .card-wrapper.hidden { display: none; }
         .card-front {
             position: absolute;
             width: 65vw; max-width: 380px;
@@ -95,7 +100,7 @@
             display: flex; flex-direction: column;
             align-items: center; justify-content: center;
             transform-origin: left center;
-            animation: cardOpen 2s ease-in-out 1s forwards;
+            animation: none;
             box-shadow:
                 0 25px 80px rgba(0,0,0,0.6),
                 0 0 40px rgba(255,215,0,0.1),
@@ -177,6 +182,8 @@
         .loading-icon {
             font-size: 48px;
             animation: loadSpin 3s linear infinite;
+            color: #ffd700;
+            text-shadow: 0 0 20px rgba(255,215,0,0.8), 0 0 40px rgba(255,215,0,0.4);
         }
         @keyframes loadSpin {
             0% { transform: rotate(0deg) scale(1); }
@@ -926,21 +933,19 @@
     var cardFront = document.getElementById('cardFront');
     var cardClicked = false;
 
-    cardFront.addEventListener('click', function(){
+    function dismissCard() {
         if (cardClicked) return;
         cardClicked = true;
-        cardFront.style.animation = 'cardOpen 1.5s ease-in-out forwards';
+        cardFront.style.animation = 'cardOpen 1.2s ease-in-out forwards';
         setTimeout(function(){
             cardWrapper.classList.add('done');
-        }, 1600);
-    });
+            setTimeout(function(){ cardWrapper.classList.add('hidden'); }, 700);
+        }, 1200);
+    }
+    cardFront.addEventListener('click', dismissCard);
     setTimeout(function(){
-        if (!cardClicked) {
-            cardClicked = true;
-            cardFront.style.animation = 'cardOpen 1.5s ease-in-out forwards';
-            setTimeout(function(){ cardWrapper.classList.add('done'); }, 1600);
-        }
-    }, 5000);
+        if (!cardClicked) dismissCard();
+    }, 3500);
 
     // === LOADING ===
     var loadBar = document.getElementById('loadingBar');
