@@ -2,9 +2,6 @@
 
 Thiệp chúc mừng Giáng Sinh trực tuyến với hiệu ứng tuyết rơi, pháo hoa, đếm ngược và nhạc nền.
 
-## Demo
-
-
 ## Tính năng
 
 - **Thiệp mở** — Animation thiệp Giáng Sinh tự động mở khi vào trang
