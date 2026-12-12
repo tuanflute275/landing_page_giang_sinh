@@ -34,14 +34,103 @@
 
         /* === BACKGROUND === */
         #bgLayer {
-            position: fixed; inset: 0;
+            position: fixed; inset: -20px;
             background: url('images/bg1.jpg') center center / cover no-repeat;
             z-index: 0;
+            transition: transform 0.3s ease-out;
         }
         #bgOverlay {
             position: fixed; inset: 0;
             background: radial-gradient(ellipse at center, transparent 0%, rgba(10,2,2,0.3) 70%, rgba(10,2,2,0.6) 100%);
             z-index: 1;
+        }
+
+        /* === AURORA SHIMMER === */
+        .aurora {
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.12;
+            background: conic-gradient(
+                from 0deg at 50% 50%,
+                transparent 0deg,
+                #ff000040 60deg,
+                #00ff0030 120deg,
+                #ffd70040 180deg,
+                #ff69b430 240deg,
+                #00bfff30 300deg,
+                transparent 360deg
+            );
+            animation: auroraRotate 15s linear infinite;
+        }
+        @keyframes auroraRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* === CARD OPENING === */
+        .card-wrapper {
+            position: fixed; inset: 0;
+            z-index: 999;
+            perspective: 1200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+        .card-wrapper.done { display: none; }
+        .card-front {
+            position: absolute;
+            width: 70vw;
+            max-width: 400px;
+            height: 55vh;
+            max-height: 500px;
+            background: linear-gradient(135deg, #c41e3a, #8b0000);
+            border-radius: 12px;
+            border: 3px solid #ffd700;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transform-origin: left center;
+            animation: cardOpen 2s ease-in-out 1s forwards;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            pointer-events: auto;
+            cursor: pointer;
+        }
+        .card-front .card-title {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: clamp(28px, 6vw, 48px);
+            color: #ffd700;
+            text-shadow: 0 0 20px rgba(255,215,0,0.5);
+            text-align: center;
+        }
+        .card-front .card-subtitle {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(14px, 3vw, 20px);
+            color: #ffeebb;
+            margin-top: 10px;
+        }
+        .card-front .card-emoji {
+            font-size: 50px;
+            margin-bottom: 16px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        .card-front .card-hint {
+            position: absolute;
+            bottom: 20px;
+            font-size: 12px;
+            color: rgba(255,255,255,0.5);
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        @keyframes cardOpen {
+            0% { transform: rotateY(0deg); opacity: 1; }
+            70% { transform: rotateY(-120deg); opacity: 1; }
+            100% { transform: rotateY(-180deg); opacity: 0; }
         }
 
         /* === SNOW CANVAS === */
@@ -104,14 +193,30 @@
             font-size: clamp(36px, 8vw, 80px);
             font-weight: 700;
             color: #fff;
+            text-align: center;
+            margin-bottom: 4px;
+            line-height: 1.1;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0;
+        }
+        .title-letter {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(-40px) scale(0.5);
+            animation: letterDrop 0.6s ease-out forwards, titleGlow 3s ease-in-out infinite alternate 1.5s;
             text-shadow:
                 0 0 20px rgba(255,215,0,0.6),
                 0 0 40px rgba(255,100,100,0.4),
                 0 2px 4px rgba(0,0,0,0.5);
-            text-align: center;
-            animation: titleGlow 3s ease-in-out infinite alternate;
-            margin-bottom: 4px;
-            line-height: 1.1;
+        }
+        .title-letter.space { width: 0.3em; }
+        @keyframes letterDrop {
+            0% { opacity: 0; transform: translateY(-40px) scale(0.5) rotate(-10deg); }
+            60% { opacity: 1; transform: translateY(8px) scale(1.1) rotate(3deg); }
+            80% { transform: translateY(-3px) scale(0.95) rotate(-1deg); }
+            100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
         }
         @keyframes titleGlow {
             0% { text-shadow: 0 0 20px rgba(255,215,0,0.6), 0 0 40px rgba(255,100,100,0.4), 0 2px 4px rgba(0,0,0,0.5); }
@@ -137,29 +242,48 @@
             margin-bottom: 24px;
         }
         .cd-box {
-            background: rgba(0,0,0,0.5);
-            border: 1px solid rgba(255,215,0,0.3);
+            background: linear-gradient(180deg, rgba(40,10,10,0.8) 0%, rgba(80,20,20,0.6) 50%, rgba(40,10,10,0.8) 100%);
+            border: 1px solid rgba(255,215,0,0.4);
             border-radius: 10px;
             padding: 10px 14px;
             text-align: center;
-            min-width: 60px;
+            min-width: 64px;
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+        .cd-box::after {
+            content: '';
+            position: absolute;
+            left: 0; right: 0;
+            top: 50%;
+            height: 1px;
+            background: rgba(0,0,0,0.3);
+            pointer-events: none;
         }
         .cd-num {
             font-family: 'Mountains of Christmas', cursive;
-            font-size: clamp(24px, 5vw, 42px);
+            font-size: clamp(26px, 5vw, 44px);
             font-weight: 700;
             color: #ffd700;
-            text-shadow: 0 0 10px rgba(255,215,0,0.4);
+            text-shadow: 0 0 10px rgba(255,215,0,0.5), 0 0 20px rgba(255,100,0,0.2);
             line-height: 1;
+            transition: transform 0.3s;
+        }
+        .cd-num.flip { animation: numFlip 0.4s ease-out; }
+        @keyframes numFlip {
+            0% { transform: rotateX(90deg); opacity: 0; }
+            100% { transform: rotateX(0deg); opacity: 1; }
         }
         .cd-label {
-            font-size: 11px;
-            color: rgba(255,255,255,0.7);
+            font-size: 10px;
+            color: rgba(255,215,0,0.7);
             text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-top: 4px;
+            letter-spacing: 1.5px;
+            margin-top: 6px;
+            font-weight: 600;
         }
 
         /* === DECORATIVE IMAGES === */
@@ -535,9 +659,20 @@
 <!-- Background -->
 <div id="bgLayer"></div>
 <div id="bgOverlay"></div>
+<div class="aurora"></div>
 
 <!-- Snow Canvas -->
 <canvas id="snowCanvas"></canvas>
+
+<!-- Card Opening Animation -->
+<div class="card-wrapper" id="cardWrapper">
+    <div class="card-front" id="cardFront">
+        <div class="card-emoji">🎄</div>
+        <div class="card-title">Merry Christmas!</div>
+        <div class="card-subtitle">Bạn có một lời chúc đặc biệt</div>
+        <div class="card-hint">nhấn để mở thiệp...</div>
+    </div>
+</div>
 
 <!-- Loading Screen -->
 <div id="loading">
@@ -622,6 +757,27 @@
 
 <script>
 (function(){
+    // === CARD OPENING ===
+    var cardWrapper = document.getElementById('cardWrapper');
+    var cardFront = document.getElementById('cardFront');
+    var cardClicked = false;
+
+    cardFront.addEventListener('click', function(){
+        if (cardClicked) return;
+        cardClicked = true;
+        cardFront.style.animation = 'cardOpen 1.5s ease-in-out forwards';
+        setTimeout(function(){
+            cardWrapper.classList.add('done');
+        }, 1600);
+    });
+    setTimeout(function(){
+        if (!cardClicked) {
+            cardClicked = true;
+            cardFront.style.animation = 'cardOpen 1.5s ease-in-out forwards';
+            setTimeout(function(){ cardWrapper.classList.add('done'); }, 1600);
+        }
+    }, 5000);
+
     // === LOADING ===
     var loadBar = document.getElementById('loadingBar');
     var loadProgress = 0;
@@ -636,6 +792,7 @@
                 el.classList.add('hide');
                 setTimeout(function(){ el.style.display = 'none'; }, 800);
                 startMusic();
+                animateTitle();
             }, 500);
         }
         loadBar.style.width = loadProgress + '%';
@@ -659,6 +816,33 @@
         }
     }
 
+    // === ANIMATED TITLE ===
+    function animateTitle() {
+        var titleEl = document.getElementById('titleText');
+        var text = titleEl.textContent;
+        titleEl.textContent = '';
+        for (var i = 0; i < text.length; i++) {
+            var span = document.createElement('span');
+            span.className = 'title-letter';
+            if (text[i] === ' ') {
+                span.classList.add('space');
+                span.innerHTML = '&nbsp;';
+            } else {
+                span.textContent = text[i];
+            }
+            span.style.animationDelay = (i * 0.08) + 's';
+            titleEl.appendChild(span);
+        }
+    }
+
+    // === MOUSE PARALLAX ===
+    var bgLayer = document.getElementById('bgLayer');
+    document.addEventListener('mousemove', function(e){
+        var x = (e.clientX / window.innerWidth - 0.5) * 15;
+        var y = (e.clientY / window.innerHeight - 0.5) * 15;
+        bgLayer.style.transform = 'translate(' + (-x) + 'px, ' + (-y) + 'px)';
+    });
+
     // === SNOW ===
     var canvas = document.getElementById('snowCanvas');
     var ctx = canvas.getContext('2d');
@@ -673,6 +857,7 @@
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas);
 
+    var snowChars = ['❄','❅','❆','•','•','•','•'];
     function createSnow() {
         return {
             x: Math.random() * canvas.width,
@@ -681,7 +866,10 @@
             speed: Math.random() * 1.5 + 0.5,
             swing: Math.random() * 5,
             swingSpeed: Math.random() * 0.02 + 0.005,
-            opacity: Math.random() * 0.5 + 0.5
+            opacity: Math.random() * 0.5 + 0.5,
+            char: snowChars[Math.floor(Math.random() * snowChars.length)],
+            rot: Math.random() * Math.PI * 2,
+            rotSpeed: (Math.random() - 0.5) * 0.02
         };
     }
     for (var i = 0; i < snowCount; i++) snows.push(createSnow());
@@ -690,17 +878,30 @@
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         for (var i = 0; i < snows.length; i++) {
             var s = snows[i];
-            ctx.beginPath();
-            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(255,255,255,' + s.opacity + ')';
-            ctx.fill();
+            if (s.char === '•') {
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(255,255,255,' + s.opacity + ')';
+                ctx.fill();
+            } else {
+                ctx.save();
+                ctx.translate(s.x, s.y);
+                ctx.rotate(s.rot);
+                ctx.font = Math.floor(s.r * 4 + 6) + 'px serif';
+                ctx.fillStyle = 'rgba(255,255,255,' + s.opacity + ')';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(s.char, 0, 0);
+                ctx.restore();
+                s.rot += s.rotSpeed;
+            }
 
             s.swing += s.swingSpeed;
             s.x += Math.sin(s.swing) * 0.5;
             s.y += s.speed;
 
-            if (s.y > canvas.height + 5) {
-                s.y = -5;
+            if (s.y > canvas.height + 10) {
+                s.y = -10;
                 s.x = Math.random() * canvas.width;
             }
             if (s.x > canvas.width) s.x = 0;
@@ -711,6 +912,15 @@
     drawSnow();
 
     // === COUNTDOWN ===
+    function flipNum(id, val) {
+        var el = document.getElementById(id);
+        if (el.textContent !== val) {
+            el.textContent = val;
+            el.classList.remove('flip');
+            void el.offsetWidth;
+            el.classList.add('flip');
+        }
+    }
     function updateCountdown() {
         var now = new Date();
         var christmas = new Date(now.getFullYear(), 11, 25);
@@ -734,10 +944,10 @@
         var mins = Math.floor((diff % 3600000) / 60000);
         var secs = Math.floor((diff % 60000) / 1000);
 
-        document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
-        document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
-        document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
-        document.getElementById('cdSecs').textContent = String(secs).padStart(2, '0');
+        flipNum('cdDays', String(days).padStart(2, '0'));
+        flipNum('cdHours', String(hours).padStart(2, '0'));
+        flipNum('cdMins', String(mins).padStart(2, '0'));
+        flipNum('cdSecs', String(secs).padStart(2, '0'));
 
         setTimeout(updateCountdown, 1000);
     }
