@@ -1,449 +1,1066 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <!-- Facebook Meta Tags -->
-    <meta property="og:url" content="https://merry-chrismas-one.vercel.app/" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Merry Christmas tuanflute275" />
-    <meta property="og:description" content="" />
-    <meta property="og:image" content="./seo.png" />
+<html lang="vi">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Merry Christmas</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>"/>
 
-    <!-- Twitter Meta Tags -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta property="twitter:domain" content="merry-chrismas-one.vercel.app" />
-    <meta
-      property="twitter:url"
-      content="https://merry-chrismas-one.vercel.app/"
-    />
-    <meta name="twitter:title" content="Merry Christmas tuanflute275" />
-    <meta name="twitter:description" content="" />
-    <meta name="twitter:image" content="./seo.png" />
-    <title>Merry Christmas tuanflute275</title>
+    <meta property="og:url" content="https://merry-chrismas-one.vercel.app/"/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:title" content="Merry Christmas"/>
+    <meta property="og:description" content="Chúc bạn một mùa Giáng Sinh an lành và hạnh phúc!"/>
+    <meta property="og:image" content="./images/seo.png"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:title" content="Merry Christmas"/>
+    <meta name="twitter:description" content="Chúc bạn một mùa Giáng Sinh an lành và hạnh phúc!"/>
+    <meta name="twitter:image" content="./images/seo.png"/>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Dancing+Script:wght@400;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+
     <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: "Poppins", sans-serif;
-        /* bỏ bôi đen dòng chữ */
-        user-select: none;
-        -webkit-user-select: none; /* Dành cho Safari */
-        -moz-user-select: none; /* Dành cho Firefox */
-        -ms-user-select: none;
-      }
-
-      body {
-        background: url(bg1.jpg);
-        background-size: cover;
-        background-repeat: no-repeat;
-        background-position: center center;
-      }
-
-      #snowField {
-        width: 100%;
-        height: 100%;
-      }
-
-      #countdown {
-        font-size: 18px !important;
-        position: absolute;
-        top: 17%;
-        left: 45%;
-        transform: translate(-24%, -50%);
-        font-size: 48px;
-        color: white;
-        text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
-        border-radius: 10px;
-      }
-
-      #message {
-        position: absolute;
-        top: 60%;
-        left: 75%;
-        transform: translateX(-50%);
-        font-size: 24px;
-        color: white;
-        background-color: rgba(0, 0, 0, 0.5);
-        padding: 10px;
-        border-radius: 5px;
-        display: none;
-        cursor: pointer;
-      }
-
-      #popup {
-        display: none;
-        position: fixed;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        background-color: rgba(0, 0, 0, 0.7);
-        color: white;
-        padding: 20px;
-        border-radius: 10px;
-        width: 450px;
-        text-align: center;
-        font-size: 25px;
-      }
-
-      #popup button {
-        margin-top: 15px;
-        padding: 10px 20px;
-        background-color: #ffcc00;
-        border: none;
-        cursor: pointer;
-      }
-
-      #popup button:hover {
-        background-color: #ff9900;
-      }
-
-      @keyframes blink {
-        0%,
-        100% {
-          opacity: 1;
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+            background: #1a0a0a;
+            user-select: none;
+            -webkit-user-select: none;
         }
-        50% {
-          opacity: 0;
+
+        /* === BACKGROUND === */
+        #bgLayer {
+            position: fixed; inset: 0;
+            background: url('images/bg1.jpg') center center / cover no-repeat;
+            z-index: 0;
         }
-      }
-      .btn {
-        animation: floatUp 5s ease-in-out infinite, blink 4s infinite;
-      }
+        #bgOverlay {
+            position: fixed; inset: 0;
+            background: radial-gradient(ellipse at center, transparent 0%, rgba(10,2,2,0.3) 70%, rgba(10,2,2,0.6) 100%);
+            z-index: 1;
+        }
 
-      .popup1 {
-        display: none;
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background-color: rgba(0, 0, 0, 0.7);
-        color: white;
-        justify-content: center;
-        align-items: center;
-        text-align: center;
-      }
+        /* === SNOW CANVAS === */
+        #snowCanvas {
+            position: fixed; inset: 0;
+            width: 100%; height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
 
-      /* Nội dung popup */
-      .popup-content {
-        background-color: #333;
-        padding: 20px;
-        border-radius: 10px;
-        width: 80%;
-        max-width: 400px;
-      }
+        /* === LOADING SCREEN === */
+        #loading {
+            position: fixed; inset: 0;
+            background: radial-gradient(ellipse at center, #2d0a0a 0%, #1a0505 100%);
+            z-index: 1000;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            transition: opacity 0.8s;
+        }
+        #loading.hide { opacity: 0; pointer-events: none; }
+        .loading-icon {
+            width: 80px; height: 80px;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        .loading-text {
+            color: #f0d060;
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 24px;
+            margin-top: 20px;
+            text-shadow: 0 0 20px rgba(240,208,96,0.5);
+        }
+        .loading-bar-wrap {
+            width: 200px; height: 4px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 2px;
+            margin-top: 16px;
+            overflow: hidden;
+        }
+        .loading-bar {
+            height: 100%; width: 0;
+            background: linear-gradient(90deg, #f0d060, #ff6b6b);
+            border-radius: 2px;
+            transition: width 0.3s;
+        }
+
+        /* === MAIN CONTENT === */
+        #content {
+            position: fixed; inset: 0;
+            z-index: 10;
+            display: flex; flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+        #content > * { pointer-events: auto; }
+
+        /* === TITLE === */
+        .title {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: clamp(36px, 8vw, 80px);
+            font-weight: 700;
+            color: #fff;
+            text-shadow:
+                0 0 20px rgba(255,215,0,0.6),
+                0 0 40px rgba(255,100,100,0.4),
+                0 2px 4px rgba(0,0,0,0.5);
+            text-align: center;
+            animation: titleGlow 3s ease-in-out infinite alternate;
+            margin-bottom: 4px;
+            line-height: 1.1;
+        }
+        @keyframes titleGlow {
+            0% { text-shadow: 0 0 20px rgba(255,215,0,0.6), 0 0 40px rgba(255,100,100,0.4), 0 2px 4px rgba(0,0,0,0.5); }
+            100% { text-shadow: 0 0 30px rgba(255,215,0,0.9), 0 0 60px rgba(255,100,100,0.7), 0 0 80px rgba(255,50,50,0.3), 0 2px 4px rgba(0,0,0,0.5); }
+        }
+
+        /* === GREETING === */
+        .greeting {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(18px, 4vw, 32px);
+            color: #ffeebb;
+            text-align: center;
+            text-shadow: 0 0 15px rgba(255,200,100,0.4), 0 1px 3px rgba(0,0,0,0.5);
+            margin-bottom: 20px;
+            min-height: 40px;
+            max-width: 90vw;
+        }
+
+        /* === COUNTDOWN === */
+        .countdown-wrap {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+        .cd-box {
+            background: rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,215,0,0.3);
+            border-radius: 10px;
+            padding: 10px 14px;
+            text-align: center;
+            min-width: 60px;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        .cd-num {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: clamp(24px, 5vw, 42px);
+            font-weight: 700;
+            color: #ffd700;
+            text-shadow: 0 0 10px rgba(255,215,0,0.4);
+            line-height: 1;
+        }
+        .cd-label {
+            font-size: 11px;
+            color: rgba(255,255,255,0.7);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        /* === DECORATIVE IMAGES === */
+        .deco-tree {
+            position: fixed;
+            left: -20px;
+            bottom: 0px;
+            width: clamp(160px, 24vw, 350px);
+            z-index: 5;
+            filter: drop-shadow(0 0 20px rgba(0,100,0,0.3));
+            animation: gentleFloat 4s ease-in-out infinite;
+        }
+        .deco-snowman {
+            position: fixed;
+            right: 10px;
+            bottom: -10px;
+            width: clamp(80px, 14vw, 200px);
+            z-index: 5;
+            animation: gentleFloat 5s ease-in-out infinite 1s;
+        }
+        .deco-santa {
+            position: fixed;
+            width: clamp(60px, 10vw, 120px);
+            z-index: 15;
+            animation: santaFly 20s linear infinite;
+            pointer-events: none;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+        .deco-bell {
+            position: fixed;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: clamp(40px, 6vw, 70px);
+            z-index: 5;
+            animation: bellSwing 2s ease-in-out infinite;
+            cursor: pointer;
+        }
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes santaFly {
+            0% { top: 8%; left: -15%; transform: scaleX(-1); }
+            49.9% { transform: scaleX(-1); }
+            50% { top: 12%; left: 105%; transform: scaleX(1); }
+            100% { top: 8%; left: -15%; transform: scaleX(1); }
+        }
+        @keyframes bellSwing {
+            0%, 100% { transform: translateX(-50%) rotate(0deg); }
+            25% { transform: translateX(-50%) rotate(10deg); }
+            75% { transform: translateX(-50%) rotate(-10deg); }
+        }
+
+        /* === QUOTES === */
+        .quote-box {
+            background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,215,0,0.2);
+            border-radius: 12px;
+            padding: 12px 24px;
+            max-width: 500px;
+            width: 90vw;
+            text-align: center;
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            margin-bottom: 16px;
+        }
+        .quote-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(15px, 3vw, 20px);
+            color: #fff;
+            line-height: 1.5;
+            opacity: 1;
+            transition: opacity 0.5s;
+        }
+
+        /* === MUSIC CONTROLS === */
+        .music-ctrl {
+            position: fixed;
+            top: 12px;
+            right: 12px;
+            z-index: 20;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .music-btn {
+            width: 36px; height: 36px;
+            border: 1px solid rgba(255,215,0,0.4);
+            border-radius: 50%;
+            background: rgba(0,0,0,0.5);
+            color: #ffd700;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            transition: all 0.3s;
+        }
+        .music-btn:hover {
+            background: rgba(255,215,0,0.2);
+            border-color: rgba(255,215,0,0.7);
+        }
+        .track-name {
+            color: rgba(255,255,255,0.6);
+            font-size: 11px;
+            max-width: 120px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* === SHARE BUTTON === */
+        .share-btn {
+            position: fixed;
+            bottom: 16px;
+            right: 50%;
+            transform: translateX(50%);
+            z-index: 20;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,215,0,0.4);
+            border-radius: 25px;
+            padding: 8px 18px;
+            color: #ffd700;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 13px;
+            cursor: pointer;
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            transition: all 0.3s;
+        }
+        .share-btn:hover {
+            background: rgba(255,215,0,0.2);
+            border-color: rgba(255,215,0,0.7);
+        }
+
+        /* === SHARE MODAL === */
+        .modal-overlay {
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-overlay.show { display: flex; }
+        .modal-box {
+            background: linear-gradient(135deg, #2d0a0a, #1a0505);
+            border: 1px solid rgba(255,215,0,0.3);
+            border-radius: 16px;
+            padding: 28px;
+            width: 90vw;
+            max-width: 400px;
+            text-align: center;
+        }
+        .modal-box h3 {
+            font-family: 'Mountains of Christmas', cursive;
+            color: #ffd700;
+            font-size: 22px;
+            margin-bottom: 16px;
+        }
+        .modal-box input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid rgba(255,215,0,0.3);
+            border-radius: 8px;
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 14px;
+            outline: none;
+            margin-bottom: 12px;
+        }
+        .modal-box input:focus { border-color: #ffd700; }
+        .modal-box .link-display {
+            background: rgba(0,0,0,0.4);
+            border-radius: 8px;
+            padding: 10px;
+            word-break: break-all;
+            color: #ffeebb;
+            font-size: 12px;
+            margin-bottom: 12px;
+            display: none;
+        }
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        .modal-actions button {
+            padding: 8px 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,215,0,0.4);
+            font-family: 'Quicksand', sans-serif;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            color: #1a0505;
+            font-weight: 700;
+            border: none !important;
+        }
+        .btn-secondary {
+            background: transparent;
+            color: #ffd700;
+        }
+
+        /* === SPARKLE CURSOR === */
+        .sparkle {
+            position: fixed;
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 50;
+            animation: sparkleFade 0.8s forwards;
+        }
+        @keyframes sparkleFade {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(0) translateY(-20px); opacity: 0; }
+        }
+
+        /* === CONFETTI === */
+        .confetti {
+            position: fixed;
+            width: 8px; height: 8px;
+            z-index: 50;
+            pointer-events: none;
+            animation: confettiFall 3s forwards;
+        }
+        @keyframes confettiFall {
+            0% { transform: translateY(0) rotate(0); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* === PULSE === */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* === CLICK HINT === */
+        .click-hint {
+            position: fixed;
+            bottom: 50px;
+            left: 0; right: 0;
+            text-align: center;
+            z-index: 20;
+            color: rgba(255,255,255,0.7);
+            font-size: 14px;
+            animation: pulse 2s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        /* === CHRISTMAS LIGHTS === */
+        .lights-container {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: 6px;
+            z-index: 12;
+            display: flex;
+            justify-content: space-around;
+            padding: 0 20px;
+            pointer-events: none;
+        }
+        .light-bulb {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            margin-top: -2px;
+            filter: blur(1px);
+            animation: lightBlink var(--duration) ease-in-out infinite;
+            animation-delay: var(--delay);
+            box-shadow: 0 0 8px var(--color), 0 0 16px var(--color);
+            background: var(--color);
+        }
+        @keyframes lightBlink {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(0.7); }
+        }
+
+        /* === FIREWORK === */
+        .firework-particle {
+            position: fixed;
+            width: 4px; height: 4px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 55;
+        }
+
+        /* === GIFT BOX === */
+        .gift-box {
+            position: fixed;
+            bottom: 16px;
+            left: 16px;
+            z-index: 20;
+            cursor: pointer;
+            transition: transform 0.3s;
+            font-size: clamp(36px, 5vw, 56px);
+            line-height: 1;
+            filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5));
+            animation: gentleFloat 3s ease-in-out infinite;
+        }
+        .gift-box:hover { transform: scale(1.2); }
+        .gift-box.opened { animation: giftOpen 0.5s forwards; }
+        @keyframes giftOpen {
+            0% { transform: scale(1); }
+            30% { transform: scale(1.4) rotate(-10deg); }
+            60% { transform: scale(0.9) rotate(5deg); }
+            100% { transform: scale(1); }
+        }
+
+        /* === GIFT MESSAGE POPUP === */
+        .gift-popup {
+            position: fixed;
+            bottom: 90px;
+            left: 16px;
+            transform: none;
+            background: rgba(0,0,0,0.7);
+            border: 1px solid rgba(255,215,0,0.4);
+            border-radius: 12px;
+            padding: 14px 22px;
+            color: #ffeebb;
+            font-family: 'Dancing Script', cursive;
+            font-size: 18px;
+            text-align: center;
+            z-index: 25;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            white-space: nowrap;
+            animation: giftPopIn 0.4s ease-out;
+            pointer-events: none;
+        }
+        @keyframes giftPopIn {
+            0% { transform: scale(0) translateY(20px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        /* === TWINKLE STARS === */
+        .twinkle-star {
+            position: fixed;
+            pointer-events: none;
+            z-index: 3;
+            animation: twinkle var(--dur) ease-in-out infinite;
+            animation-delay: var(--delay);
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 600px) {
+            .cd-box { padding: 8px 10px; min-width: 50px; }
+            .cd-label { font-size: 9px; }
+            .countdown-wrap { gap: 6px; }
+            .deco-tree { left: -30px; bottom: -40px; }
+            .deco-snowman { right: -10px; bottom: -20px; }
+            .quote-box { padding: 10px 16px; }
+            .music-ctrl { top: 8px; right: 8px; }
+            .track-name { display: none; }
+            .gift-box { bottom: 10px; left: 10px; }
+            .gift-popup { bottom: 70px; left: 10px; font-size: 15px; padding: 10px 16px; white-space: normal; max-width: 250px; }
+        }
+        @media (max-width: 360px) {
+            .cd-box { padding: 6px 8px; min-width: 44px; }
+        }
     </style>
-  </head>
+</head>
+<body>
 
-  <body>
-    <audio id="audioEl" autoplay></audio>
-    <canvas id="snowField"></canvas>
-    <div id="countdown"></div>
-    <div id="message">Nhấn vào tôi</div>
-    <div id="popup">
-      <p id="popupMessage"></p>
-      <button onclick="closePopup()">Đóng</button>
+<!-- Background -->
+<div id="bgLayer"></div>
+<div id="bgOverlay"></div>
+
+<!-- Snow Canvas -->
+<canvas id="snowCanvas"></canvas>
+
+<!-- Loading Screen -->
+<div id="loading">
+    <div class="loading-icon">🎅</div>
+    <div class="loading-text">Đang chuẩn bị bất ngờ cho bạn...</div>
+    <div class="loading-bar-wrap">
+        <div class="loading-bar" id="loadingBar"></div>
     </div>
-    <!-- <div style="margin: 0;padding: 0;">
-      <a
-      style="position: absolute;"
-        name=""
-        id=""
-        class="btn btn-primary"
-        href="https://www.facebook.com/profile.php?id=100047425502024"
-        target="_blank"
-        role="button"
-      >
-        <img
-          height="20px"
-          src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/2023_Facebook_icon.svg/2048px-2023_Facebook_icon.svg.png"
-          alt=""
-        />
-      </a>
-    </div> -->
+</div>
 
-    <script>
-      function isMobileOrTablet() {
-        const width = window.innerWidth;
-        console.log(width);
-        return width <= 1500; // Kiểm tra nếu chiều rộng màn hình nhỏ hơn hoặc bằng 1024px (Điện thoại hoặc Máy tính bảng)
-      }
-      // Hiển thị popup nếu là điện thoại hoặc máy tính bảng
-      if (isMobileOrTablet()) {
-        document.body.innerHTML = "";
-        // Thay đổi nền của body (nếu bạn muốn)
-        document.body.style.background = "rgba(0, 0, 0, 0.7)";
+<!-- Decorative Images -->
+<img src="images/tree.png" class="deco-tree" alt=""/>
+<img src="images/snowman.png" class="deco-snowman" alt=""/>
+<img src="images/santa.png" class="deco-santa" id="santaImg" alt=""/>
+<img src="images/bell.png" class="deco-bell" id="bellImg" alt="" title="Jingle Bell!"/>
 
-        // Hiển thị thông báo hoặc popup nếu cần
-        const popup = document.createElement("div");
-        popup.style.position = "absolute";
-        popup.style.top = "50%";
-        popup.style.left = "50%";
-        popup.style.transform = "translate(-50%, -50%)";
-        popup.style.padding = "20px";
-        popup.style.backgroundColor = "rgb(244, 55, 55)";
-        popup.style.color = "#ffffff";
-        popup.style.borderRadius = "10px";
-        popup.innerHTML = "Trang này không hỗ trợ điện thoại và máy tính bảng!";
-        document.body.appendChild(popup);
-      }
-    </script>
-    <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        const audioList = [
-          "/last-chrismas.mp3",
-          "/hoa-nhip-giang-sinh.mp3",
-          "/1.mp3",
-          "/chill.mp3",
-        ];
+<!-- Christmas Lights -->
+<div class="lights-container" id="lightsRow"></div>
 
-        // Hàm xử lý khi bài hát kết thúc
-        function handleSongEnded() {
-          const audioEl = document.getElementById("audioEl");
-          const randomAudio =
-            audioList[Math.floor(Math.random() * audioList.length)];
-          audioEl.src = randomAudio;
-          audioEl.muted = false;
-          audioEl.play().catch((error) => {
-            console.error("Phát nhạc thất bại: ", error);
-          });
-          fadeInVolume(audioEl);
+<!-- Twinkle Stars Container (generated by JS) -->
+
+<!-- Gift Box -->
+<div class="gift-box" id="giftBox" title="Nhấn để mở quà!">🎁</div>
+
+<!-- Main Content -->
+<div id="content">
+    <div class="title" id="titleText">Merry Christmas</div>
+    <div class="greeting" id="greetingText"></div>
+
+    <div class="countdown-wrap" id="countdown">
+        <div class="cd-box">
+            <div class="cd-num" id="cdDays">00</div>
+            <div class="cd-label">Ngày</div>
+        </div>
+        <div class="cd-box">
+            <div class="cd-num" id="cdHours">00</div>
+            <div class="cd-label">Giờ</div>
+        </div>
+        <div class="cd-box">
+            <div class="cd-num" id="cdMins">00</div>
+            <div class="cd-label">Phút</div>
+        </div>
+        <div class="cd-box">
+            <div class="cd-num" id="cdSecs">00</div>
+            <div class="cd-label">Giây</div>
+        </div>
+    </div>
+
+    <div class="quote-box">
+        <div class="quote-text" id="quoteText"></div>
+    </div>
+</div>
+
+<!-- Music Controls -->
+<div class="music-ctrl">
+    <span class="track-name" id="trackName"></span>
+    <button class="music-btn" id="playBtn" title="Phát/Dừng nhạc">▶</button>
+    <button class="music-btn" id="nextBtn" title="Bài tiếp">⏭</button>
+</div>
+
+<!-- Share -->
+<button class="share-btn" id="shareBtn">🎁 Gửi bạn bè</button>
+
+<!-- Click hint -->
+<div class="click-hint" id="clickHint">Nhấn vào chuông để bắt đầu nhạc 🔔</div>
+
+<!-- Share Modal -->
+<div class="modal-overlay" id="shareModal">
+    <div class="modal-box">
+        <h3>🎄 Gửi lời chúc</h3>
+        <input type="text" id="friendName" placeholder="Nhập tên bạn bè..." autocomplete="off"/>
+        <div class="link-display" id="linkDisplay"></div>
+        <div class="modal-actions">
+            <button class="btn-secondary" onclick="closeModal()">Đóng</button>
+            <button class="btn-primary" id="copyBtn" onclick="generateLink()">Tạo link</button>
+        </div>
+    </div>
+</div>
+
+<!-- Audio -->
+<audio id="bgMusic" preload="auto"></audio>
+
+<script>
+(function(){
+    // === LOADING ===
+    var loadBar = document.getElementById('loadingBar');
+    var loadProgress = 0;
+    var loadTimer = setInterval(function(){
+        loadProgress += Math.random() * 15 + 5;
+        if (loadProgress >= 100) {
+            loadProgress = 100;
+            loadBar.style.width = '100%';
+            clearInterval(loadTimer);
+            setTimeout(function(){
+                var el = document.getElementById('loading');
+                el.classList.add('hide');
+                setTimeout(function(){ el.style.display = 'none'; }, 800);
+                startMusic();
+            }, 500);
         }
+        loadBar.style.width = loadProgress + '%';
+    }, 200);
 
-        // Hàm làm âm lượng tăng dần
-        function fadeInVolume(audioEl) {
-          let volume = 0; // Bắt đầu với âm lượng bằng 0
-          audioEl.volume = volume;
-          const interval = setInterval(function () {
-            if (volume < 1) {
-              volume += 0.05; // Tăng âm lượng mỗi lần
-              audioEl.volume = volume;
-            } else {
-              clearInterval(interval); // Dừng lại khi âm lượng đạt tối đa
-            }
-          }, 200); // Mỗi 200ms tăng âm lượng
+    // === PERSONALIZATION ===
+    var params = new URLSearchParams(window.location.search);
+    var recipientName = params.get('to');
+    var greetEl = document.getElementById('greetingText');
+    if (recipientName) {
+        document.title = 'Merry Christmas, ' + recipientName + '!';
+        greetEl.textContent = 'Gửi ' + decodeURIComponent(recipientName) + ' thương mến';
+    } else {
+        typeWriter(greetEl, 'Chúc bạn một mùa Giáng Sinh an lành!', 0);
+    }
+
+    function typeWriter(el, text, i) {
+        if (i < text.length) {
+            el.textContent += text.charAt(i);
+            setTimeout(function(){ typeWriter(el, text, i+1); }, 60);
         }
+    }
 
-        // Gắn sự kiện "ended" cho phần tử audio
-        const audioEl = document.getElementById("audioEl");
-        audioEl.addEventListener("ended", handleSongEnded);
+    // === SNOW ===
+    var canvas = document.getElementById('snowCanvas');
+    var ctx = canvas.getContext('2d');
+    var snows = [];
+    var snowCount;
 
-        var countMouse = 0;
-        var mouse = document.getElementById("message");
-        mouse.addEventListener("click", function () {
-          countMouse++;
-          console.log(countMouse);
-          if (countMouse <= 1) {
-            const audioEl = document.getElementById("audioEl");
-            const randomAudio =
-              audioList[Math.floor(Math.random() * audioList.length)];
-            audioEl.src = randomAudio;
-            audioEl.muted = false;
-            audioEl.play().catch((error) => {
-              console.error("Phát nhạc thất bại: ", error);
-            });
-          } else {
-            console.error("Đang phát nhạc: ");
-          }
-        });
-      });
-    </script>
-    <script>
-      var canvas = document.querySelector("#snowField");
-      var ctx = canvas.getContext("2d");
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        snowCount = Math.min(Math.floor(canvas.width * canvas.height / 3000), 400);
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
 
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+    function createSnow() {
+        return {
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 3 + 1,
+            speed: Math.random() * 1.5 + 0.5,
+            swing: Math.random() * 5,
+            swingSpeed: Math.random() * 0.02 + 0.005,
+            opacity: Math.random() * 0.5 + 0.5
+        };
+    }
+    for (var i = 0; i < snowCount; i++) snows.push(createSnow());
 
-      var countDownCss = document.getElementById("countdown");
-      countDownCss.style.height = canvas.height / 20 + 0 + "px";
-
-      var totalSnow = Math.random() * 800 + 100;
-      var shakeAmount = 10; // Số lượng lắc qua lại
-      var shakeInterval = 0; // Thời gian lắc
-      var shakeDirection = 1; // Phương hướng lắc (trái/phải)
-
-      // vẽ tuyết
-      function Snow() {
-        this.x = Math.round(Math.random() * canvas.width);
-        this.y = Math.round(Math.random() * canvas.height);
-        this.r = Math.random() * 4 + 1;
-        this.d = Math.random() * totalSnow;
-        this.a = Math.random() * 5;
-      }
-
-      Snow.prototype.update = function () {
-        ctx.fillStyle = "#ffffff";
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2, false);
-        ctx.fill();
-        ctx.closePath();
-
-        this.x += Math.sin(this.a) / 4;
-        this.y += Math.random() * 1 + 1;
-
-        if (this.x > canvas.width || this.x < 0) {
-          this.x = Math.random() * canvas.width;
-        }
-        if (this.y > canvas.height) {
-          this.y = 0;
-        }
-        this.a += 0.01;
-      };
-
-      var snows = [];
-      var isHolding = false;
-      var holdInterval;
-      var imgTree = new Image();
-      imgTree.src = "tree.png";
-      var snowman = new Image();
-      snowman.src = "snowman.png";
-
-      // vẽ các dối tượng canvas
-      function draw() {
+    function drawSnow() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(
-          imgTree,
-          canvas.width - imgTree.width / 2 + 70,
-          canvas.height - imgTree.height / 4 + 10,
-          500,
-          620
-        );
-
-        // Tạo hiệu ứng lắc cho snowman
-        var shakeX = Math.sin(shakeInterval) * shakeAmount; // Lắc theo phương ngang
-        ctx.save(); // Save the current context state
-        ctx.translate(950 + shakeX, 500); // Di chuyển snowman và áp dụng lắc
-        ctx.drawImage(
-          snowman,
-          90,
-          canvas.height - imgTree.height / 3 + 105,
-          400,
-          250
-        );
-        ctx.restore(); // Restore the context state
-
-        // Cập nhật hiệu ứng lắc
-        shakeInterval += 0.1;
-        if (shakeInterval > Math.PI * 2) {
-          shakeInterval = 0;
-        }
-
         for (var i = 0; i < snows.length; i++) {
-          snows[i].update();
-        }
-        requestAnimationFrame(draw);
-      }
+            var s = snows[i];
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255,255,255,' + s.opacity + ')';
+            ctx.fill();
 
-      function updateCountdown() {
+            s.swing += s.swingSpeed;
+            s.x += Math.sin(s.swing) * 0.5;
+            s.y += s.speed;
+
+            if (s.y > canvas.height + 5) {
+                s.y = -5;
+                s.x = Math.random() * canvas.width;
+            }
+            if (s.x > canvas.width) s.x = 0;
+            if (s.x < 0) s.x = canvas.width;
+        }
+        requestAnimationFrame(drawSnow);
+    }
+    drawSnow();
+
+    // === COUNTDOWN ===
+    function updateCountdown() {
         var now = new Date();
-        var christmas = new Date(now.getFullYear(), 11, 25); // Giáng Sinh vào ngày 25 tháng 12
-
-        if (now > christmas) {
-          christmas.setFullYear(christmas.getFullYear() + 1);
-        }
+        var christmas = new Date(now.getFullYear(), 11, 25);
+        if (now > christmas) christmas.setFullYear(christmas.getFullYear() + 1);
 
         var diff = christmas - now;
-        var days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        var hours = Math.floor(
-          (diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
-        );
-        var minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-        var seconds = Math.floor((diff % (1000 * 60)) / 1000);
-        days = String(days).padStart(2, "0");
-        hours = String(hours).padStart(2, "0");
-        minutes = String(minutes).padStart(2, "0");
-        seconds = String(seconds).padStart(2, "0");
-        document.getElementById("countdown").textContent =
-          "Còn " +
-          days +
-          " ngày " +
-          hours +
-          " giờ " +
-          minutes +
-          " phút " +
-          seconds +
-          " giây";
-
-        setTimeout(updateCountdown, 1000);
-      }
-
-      function showPopup() {
-        var messages = [
-          "Chúc bạn một mùa Giáng Sinh vui vẻ!",
-          "Giáng Sinh an lành và hạnh phúc!",
-          "Mong rằng bạn sẽ có những khoảnh khắc tuyệt vời trong mùa Giáng Sinh này!",
-          "Giáng Sinh ấm áp và đầy yêu thương!",
-          "Chúc bạn một năm mới tràn ngập niềm vui và hạnh phúc!",
-          "Giáng Sinh này chúc bạn sức khỏe, hạnh phúc và thành công!",
-          "Mong rằng bạn sẽ luôn tìm thấy niềm vui trong những điều nhỏ bé nhất trong mùa lễ hội này!",
-          "Chúc bạn và gia đình một Giáng Sinh tràn đầy yêu thương và ấm áp!",
-          "Hy vọng rằng mùa Giáng Sinh sẽ mang đến cho bạn sự bình yên và niềm vui không ngừng!",
-          "Chúc bạn một Giáng Sinh ngập tràn niềm vui, tình yêu và những khoảnh khắc tuyệt vời!",
-          "Chúc mọi ước mơ của bạn sẽ trở thành hiện thực trong mùa lễ này!",
-          "Giáng Sinh này, chúc bạn tìm thấy bình an trong tâm hồn và niềm vui trong mọi khoảnh khắc!",
-          "Mùa Giáng Sinh an lành sẽ mang đến cho bạn những món quà tuyệt vời nhất!",
-          "Chúc bạn một mùa Giáng Sinh thật ấm áp bên gia đình và những người thân yêu!",
-          "Giáng Sinh này, hãy để niềm vui, tình yêu và hy vọng lan tỏa đến mọi người xung quanh bạn!",
-          "Mong rằng năm mới sẽ mang đến cho bạn nhiều cơ hội mới và những thành công lớn!",
-        ];
-
-        var randomMessage =
-          messages[Math.floor(Math.random() * messages.length)];
-
-        // Hiển thị popup với thông điệp ngẫu nhiên
-        document.getElementById("popupMessage").textContent = randomMessage;
-        document.getElementById("popup").style.display = "block";
-      }
-
-      function closePopup() {
-        document.getElementById("popup").style.display = "none";
-      }
-
-      function showMessage() {
-        var message = document.getElementById("message");
-        message.style.display = "block"; // Hiện tin nhắn
-        setTimeout(function () {
-          message.style.display = "none"; // Ẩn tin nhắn sau 3 giây
-        }, 3000);
-      }
-
-      function spawnSanta() {
-        const santa = document.createElement("img");
-        santa.src = "santa.png";
-        santa.className = "santa";
-        santa.style.position = "absolute";
-        santa.style.left = 10 + "px";
-        santa.style.top = 30 + "px";
-        santa.style.width = "100px";
-        santa.style.cursor = "pointer";
-        santa.onclick = function () {
-          console.log("Bạn đã tìm thấy ông già Noel! 🎁");
-          //santa.remove();
-        };
-        document.body.appendChild(santa);
-        setTimeout(spawnSanta, 5000);
-      }
-      spawnSanta();
-      window.onload = function () {
-        for (var i = 0; i < totalSnow; ++i) {
-          var _snow = new Snow();
-          snows.push(_snow);
+        if (diff <= 0) {
+            document.getElementById('cdDays').textContent = '🎄';
+            document.getElementById('cdHours').textContent = '🎁';
+            document.getElementById('cdMins').textContent = '⭐';
+            document.getElementById('cdSecs').textContent = '🎅';
+            document.querySelector('.countdown-wrap .cd-box:nth-child(1) .cd-label').textContent = 'Merry';
+            document.querySelector('.countdown-wrap .cd-box:nth-child(2) .cd-label').textContent = 'Christmas';
+            document.querySelector('.countdown-wrap .cd-box:nth-child(3) .cd-label').textContent = 'And';
+            document.querySelector('.countdown-wrap .cd-box:nth-child(4) .cd-label').textContent = 'Happy';
+            return;
         }
 
-        draw();
-        updateCountdown();
-        setInterval(showMessage, Math.random() * 5000 + 3000);
-        document.getElementById("message").addEventListener("click", showPopup);
-      };
-    </script>
-  </body>
+        var days = Math.floor(diff / 86400000);
+        var hours = Math.floor((diff % 86400000) / 3600000);
+        var mins = Math.floor((diff % 3600000) / 60000);
+        var secs = Math.floor((diff % 60000) / 1000);
+
+        document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
+        document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
+        document.getElementById('cdSecs').textContent = String(secs).padStart(2, '0');
+
+        setTimeout(updateCountdown, 1000);
+    }
+    updateCountdown();
+
+    // === QUOTES ===
+    var quotes = [
+        "Chúc bạn một mùa Giáng Sinh vui vẻ và hạnh phúc!",
+        "Giáng Sinh an lành, năm mới bình an!",
+        "Mong rằng bạn sẽ có những khoảnh khắc tuyệt vời trong mùa lễ này!",
+        "Giáng Sinh ấm áp bên gia đình và những người thân yêu!",
+        "Chúc bạn một năm mới tràn ngập niềm vui!",
+        "Hãy để niềm vui và tình yêu lan tỏa mùa Giáng Sinh này!",
+        "Mong mọi ước mơ của bạn sẽ thành hiện thực!",
+        "Giáng Sinh này, chúc bạn sức khỏe, hạnh phúc và thành công!"
+    ];
+    var quoteEl = document.getElementById('quoteText');
+    var quoteIdx = 0;
+    quoteEl.textContent = quotes[0];
+
+    setInterval(function(){
+        quoteEl.style.opacity = '0';
+        setTimeout(function(){
+            quoteIdx = (quoteIdx + 1) % quotes.length;
+            quoteEl.textContent = quotes[quoteIdx];
+            quoteEl.style.opacity = '1';
+        }, 500);
+    }, 5000);
+
+    // === MUSIC ===
+    var bgMusic = document.getElementById('bgMusic');
+    var playBtn = document.getElementById('playBtn');
+    var nextBtn = document.getElementById('nextBtn');
+    var trackNameEl = document.getElementById('trackName');
+    var isPlaying = false;
+    var currentTrack = 0;
+
+    var playlist = [
+        { src: 'music/last-chrismas.mp3', name: 'Last Christmas' },
+        { src: 'music/hoa-nhip-giang-sinh.mp3', name: 'Hòa Nhịp Giáng Sinh' },
+        { src: 'music/1.mp3', name: 'Christmas Joy' },
+        { src: 'music/chill.mp3', name: 'Christmas Chill' }
+    ];
+
+    function loadTrack(idx) {
+        bgMusic.src = playlist[idx].src;
+        trackNameEl.textContent = playlist[idx].name;
+    }
+    loadTrack(0);
+
+    function startMusic() {
+        bgMusic.volume = 0;
+        bgMusic.play().then(function(){
+            isPlaying = true;
+            playBtn.textContent = '⏸';
+            fadeIn(bgMusic);
+        }).catch(function(){});
+    }
+
+    function fadeIn(audio) {
+        var vol = 0;
+        var iv = setInterval(function(){
+            vol += 0.05;
+            if (vol >= 0.8) { vol = 0.8; clearInterval(iv); }
+            audio.volume = vol;
+        }, 100);
+    }
+
+    playBtn.addEventListener('click', function(){
+        if (isPlaying) {
+            bgMusic.pause();
+            playBtn.textContent = '▶';
+            isPlaying = false;
+        } else {
+            bgMusic.play().then(function(){
+                playBtn.textContent = '⏸';
+                isPlaying = true;
+                if (bgMusic.volume < 0.1) fadeIn(bgMusic);
+            }).catch(function(){});
+        }
+    });
+
+    nextBtn.addEventListener('click', function(){
+        currentTrack = (currentTrack + 1) % playlist.length;
+        loadTrack(currentTrack);
+        bgMusic.play().then(function(){
+            isPlaying = true;
+            playBtn.textContent = '⏸';
+            if (bgMusic.volume < 0.1) fadeIn(bgMusic);
+        }).catch(function(){});
+    });
+
+    bgMusic.addEventListener('ended', function(){
+        currentTrack = (currentTrack + 1) % playlist.length;
+        loadTrack(currentTrack);
+        bgMusic.play();
+    });
+
+    // Bell click → start music
+    document.getElementById('bellImg').addEventListener('click', function(){
+        if (!isPlaying) {
+            bgMusic.play().then(function(){
+                isPlaying = true;
+                playBtn.textContent = '⏸';
+                fadeIn(bgMusic);
+                burstConfetti();
+                var hint = document.getElementById('clickHint');
+                if (hint) hint.style.display = 'none';
+            }).catch(function(){});
+        } else {
+            burstConfetti();
+        }
+    });
+
+    // === CONFETTI ===
+    function burstConfetti() {
+        var colors = ['#ff6b6b','#ffd700','#4ecdc4','#ff69b4','#7b68ee','#ff8c00','#00ff88'];
+        for (var i = 0; i < 30; i++) {
+            (function(i){
+                setTimeout(function(){
+                    var c = document.createElement('div');
+                    c.className = 'confetti';
+                    c.style.left = (Math.random() * 100) + 'vw';
+                    c.style.top = '-10px';
+                    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                    c.style.width = (Math.random() * 8 + 4) + 'px';
+                    c.style.height = (Math.random() * 8 + 4) + 'px';
+                    document.body.appendChild(c);
+                    setTimeout(function(){ c.remove(); }, 3000);
+                }, i * 50);
+            })(i);
+        }
+    }
+
+    // === CURSOR SPARKLE ===
+    var sparkleColors = ['#ffd700','#ff6b6b','#ff69b4','#7b68ee','#4ecdc4','#fff'];
+    function addSparkle(x, y) {
+        var s = document.createElement('div');
+        s.className = 'sparkle';
+        s.style.left = x + 'px';
+        s.style.top = y + 'px';
+        s.style.background = sparkleColors[Math.floor(Math.random() * sparkleColors.length)];
+        s.style.boxShadow = '0 0 6px ' + s.style.background;
+        document.body.appendChild(s);
+        setTimeout(function(){ s.remove(); }, 800);
+    }
+
+    var sparkleThrottle = 0;
+    document.addEventListener('mousemove', function(e){
+        var now = Date.now();
+        if (now - sparkleThrottle > 50) {
+            sparkleThrottle = now;
+            addSparkle(e.clientX, e.clientY);
+        }
+    });
+    document.addEventListener('touchmove', function(e){
+        var now = Date.now();
+        if (now - sparkleThrottle > 50) {
+            sparkleThrottle = now;
+            var t = e.touches[0];
+            addSparkle(t.clientX, t.clientY);
+        }
+    }, {passive: true});
+
+    // === SHARE MODAL ===
+    var shareModal = document.getElementById('shareModal');
+    var friendInput = document.getElementById('friendName');
+    var linkDisplay = document.getElementById('linkDisplay');
+    var copyBtn = document.getElementById('copyBtn');
+
+    document.getElementById('shareBtn').addEventListener('click', function(){
+        shareModal.classList.add('show');
+        friendInput.value = '';
+        linkDisplay.style.display = 'none';
+        copyBtn.textContent = 'Tạo link';
+        friendInput.focus();
+    });
+
+    window.closeModal = function(){
+        shareModal.classList.remove('show');
+    };
+
+    window.generateLink = function(){
+        var name = friendInput.value.trim();
+        if (!name) { friendInput.focus(); return; }
+
+        if (copyBtn.textContent === 'Tạo link') {
+            var base = window.location.origin + window.location.pathname;
+            var link = base + '?to=' + encodeURIComponent(name);
+            linkDisplay.textContent = link;
+            linkDisplay.style.display = 'block';
+            copyBtn.textContent = 'Sao chép link';
+        } else {
+            navigator.clipboard.writeText(linkDisplay.textContent).then(function(){
+                copyBtn.textContent = 'Đã sao chép! ✓';
+                setTimeout(function(){ copyBtn.textContent = 'Sao chép link'; }, 2000);
+            }).catch(function(){
+                var ta = document.createElement('textarea');
+                ta.value = linkDisplay.textContent;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                ta.remove();
+                copyBtn.textContent = 'Đã sao chép! ✓';
+                setTimeout(function(){ copyBtn.textContent = 'Sao chép link'; }, 2000);
+            });
+        }
+    };
+
+    shareModal.addEventListener('click', function(e){
+        if (e.target === shareModal) closeModal();
+    });
+
+    // Hide click hint after 8s
+    setTimeout(function(){
+        var hint = document.getElementById('clickHint');
+        if (hint) hint.style.opacity = '0';
+        setTimeout(function(){ if (hint) hint.style.display = 'none'; }, 1000);
+    }, 8000);
+
+    // === CHRISTMAS LIGHTS ===
+    var lightsRow = document.getElementById('lightsRow');
+    var lightColors = ['#ff0000','#00ff00','#ffd700','#00bfff','#ff69b4','#ff8c00','#7b68ee'];
+    for (var i = 0; i < 30; i++) {
+        var bulb = document.createElement('div');
+        bulb.className = 'light-bulb';
+        var color = lightColors[i % lightColors.length];
+        bulb.style.setProperty('--color', color);
+        bulb.style.setProperty('--delay', (i * 0.15) + 's');
+        bulb.style.setProperty('--duration', (1.5 + Math.random()) + 's');
+        lightsRow.appendChild(bulb);
+    }
+
+    // === TWINKLE STARS ===
+    var starColors = ['#ffd700','#fff','#ffe4b5'];
+    for (var i = 0; i < 15; i++) {
+        var star = document.createElement('div');
+        star.className = 'twinkle-star';
+        star.textContent = '✦';
+        star.style.left = (Math.random() * 90 + 5) + '%';
+        star.style.top = (Math.random() * 50 + 5) + '%';
+        star.style.fontSize = (Math.random() * 10 + 6) + 'px';
+        star.style.color = starColors[Math.floor(Math.random() * starColors.length)];
+        star.style.setProperty('--dur', (2 + Math.random() * 3) + 's');
+        star.style.setProperty('--delay', (Math.random() * 3) + 's');
+        document.body.appendChild(star);
+    }
+
+    // === FIREWORKS ===
+    function launchFirework() {
+        var cx = Math.random() * window.innerWidth * 0.6 + window.innerWidth * 0.2;
+        var cy = Math.random() * window.innerHeight * 0.4 + 50;
+        var fwColors = ['#ff6b6b','#ffd700','#4ecdc4','#ff69b4','#7b68ee','#ff8c00','#00ff88','#fff'];
+        var color = fwColors[Math.floor(Math.random() * fwColors.length)];
+        var particleCount = 24;
+
+        for (var i = 0; i < particleCount; i++) {
+            var angle = (Math.PI * 2 / particleCount) * i;
+            var speed = 2 + Math.random() * 3;
+            var vx = Math.cos(angle) * speed;
+            var vy = Math.sin(angle) * speed;
+
+            var p = document.createElement('div');
+            p.className = 'firework-particle';
+            p.style.left = cx + 'px';
+            p.style.top = cy + 'px';
+            p.style.background = color;
+            p.style.boxShadow = '0 0 6px ' + color;
+            document.body.appendChild(p);
+
+            (function(particle, vxp, vyp) {
+                var x = cx, y = cy, opacity = 1;
+                var gravity = 0.05;
+                function animate() {
+                    x += vxp;
+                    y += vyp;
+                    vyp += gravity;
+                    opacity -= 0.015;
+                    if (opacity <= 0) { particle.remove(); return; }
+                    particle.style.left = x + 'px';
+                    particle.style.top = y + 'px';
+                    particle.style.opacity = opacity;
+                    requestAnimationFrame(animate);
+                }
+                animate();
+            })(p, vx, vy);
+        }
+    }
+    setInterval(launchFirework, 4000);
+    setTimeout(launchFirework, 2000);
+
+    // === GIFT BOX ===
+    var giftMessages = [
+        "Chúc bạn Giáng Sinh vui vẻ! 🎄",
+        "Năm mới bình an và hạnh phúc! 🎁",
+        "Mong ước mơ của bạn thành hiện thực! ⭐",
+        "Giáng Sinh ấm áp bên người thân! ❤️",
+        "Chúc bạn sức khỏe và thành công! 🌟",
+        "Hãy luôn mỉm cười nhé! 😊",
+        "Mùa lễ hội tràn ngập niềm vui! 🎉",
+        "Bạn thật tuyệt vời! 💫"
+    ];
+    var giftBox = document.getElementById('giftBox');
+    var giftPopup = null;
+
+    giftBox.addEventListener('click', function(){
+        giftBox.classList.remove('opened');
+        void giftBox.offsetWidth;
+        giftBox.classList.add('opened');
+        burstConfetti();
+
+        if (giftPopup) giftPopup.remove();
+        giftPopup = document.createElement('div');
+        giftPopup.className = 'gift-popup';
+        giftPopup.textContent = giftMessages[Math.floor(Math.random() * giftMessages.length)];
+        document.body.appendChild(giftPopup);
+
+        setTimeout(function(){
+            if (giftPopup) { giftPopup.remove(); giftPopup = null; }
+        }, 3500);
+    });
+})();
+</script>
+</body>
 </html>
